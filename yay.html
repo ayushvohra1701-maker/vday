@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+
+      /* Romantic Valentine pink background */
+      background-color: #ffccd9; /* soft pink */
+      
+      /* Initial kiss GIF */
+      background-image: url("https://media.tenor.com/wIx44jsp4DMAAAAj/kiss.gif");
+      background-size: 300px auto;  /* small width */
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.6);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 12px 10px 0;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      position: absolute;
+      background-color: #999;
+      color: white;
+    }
+
+    /* Disco mode */
+    .disco {
+      animation: discoBG 0.3s infinite;
+    }
+
+    @keyframes discoBG {
+      0% { background-color: red; }
+      25% { background-color: blue; }
+      50% { background-color: lime; }
+      75% { background-color: yellow; }
+      100% { background-color: magenta; }
+    }
+
+    /* Huge YAY text */
+    .yay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      font-size: 90px;
+      font-weight: 900;
+      color: white;
+      text-shadow: 4px 4px 20px black;
+      z-index: 3;
+      animation: pulse 0.6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="box">
+    <h1>Arshi, will you be my Valentine? ❤️</h1>
+    <div class="hint">(try pressing no)</div>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="yay" id="yay">YAY SIPPITY 🎉</div>
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // No button dodges
+    const noBtn = document.getElementById("no");
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    });
+
+    // YES chaos
+    document.getElementById("yes").onclick = () => {
+      // Change background to kiwi GIF (small & centered)
+      document.body.style.backgroundImage =
+        "url('https://media.tenor.com/OrxXcqX25KcAAAAi/dudu-bubu-love-gif.gif')";
+      document.body.style.backgroundSize = "300px auto";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+
+      document.body.classList.add("disco");
+      document.getElementById("yay").style.display = "flex";
+      document.getElementById("box").style.display = "none";
+      startConfetti();
+    };
+
+    // Confetti
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    let confetti = [];
+    for (let i = 0; i < 200; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 5 + 2,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`
+      });
+    }
+
+    function startConfetti() {
+      setInterval(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.forEach(c => {
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = c.color;
+          ctx.fill();
+          c.y += c.d;
+          if (c.y > canvas.height) c.y = -10;
+        });
+      }, 16);
+    }
+  </script>
+</body>
+</html>
